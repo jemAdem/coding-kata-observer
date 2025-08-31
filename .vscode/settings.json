@@ -1,0 +1,22 @@
+{
+  // Use Red Hat Java formatter by default for Java files
+  "editor.defaultFormatter": "redhat.java",
+
+  // Format on save for quick feedback
+  "editor.formatOnSave": true,
+
+  // Point VS Code Java to the same Eclipse formatter configuration
+  // used by Spotless (the XML variant)
+  "java.format.settings.url": "${workspaceFolder}/config/eclipse/eclipse-java-formatter.xml",
+  "java.format.settings.profile": "AllmanStyle",
+
+  // Keep line endings in sync with .editorconfig
+  "files.eol": "\n",
+
+  // Organize imports automatically on save (Java only)
+  "[java]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  }
+}

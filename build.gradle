@@ -1,0 +1,63 @@
+plugins {
+  id 'java'
+  id 'application'
+  id 'checkstyle'
+  id 'com.diffplug.spotless' version '6.25.0'
+}
+
+group = 'de.jemadem'
+version = '0.1.0'
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(21)
+  }
+}
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
+}
+
+checkstyle {
+  toolVersion = '10.17.0'
+  configDirectory = file('config/checkstyle')
+}
+
+spotless {
+  java {
+    target 'src/**/*.java'
+    // Eclipse JDT formatter for Allman-style braces
+    eclipse().configFile('config/eclipse/eclipse-java-formatter.prefs')
+    removeUnusedImports()
+    formatAnnotations()
+  }
+}
+
+test {
+  useJUnitPlatform()
+  // Faster unit tests; disable for integration tests
+  jvmArgs '-Xmx512m'
+}
+
+tasks.withType(JavaCompile).configureEach {
+  options.encoding = 'UTF-8'
+  options.release = 21
+}
+
+application {
+  mainClass = "de.jemadem.app.Main"
+}
+
+tasks.register('printEnv') {
+  group = 'help'
+  description = 'Prints Gradle + Java environment details.'
+  doLast {
+    println "Gradle: ${gradle.gradleVersion}"
+    println "Java toolchain: ${java.toolchain.languageVersion.get()}"
+    println "Project: ${project.group}:${project.name}:${project.version}"
+  }
+}

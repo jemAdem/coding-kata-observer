@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Java/Gradle
+/build/
+/.gradle/
+/out/
+/bin/
+/*.iml
+/.idea/
+/.vscode/.classpath
+/.vscode/.project
+
+# Logs
+*.log

@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Gradle Clean",  "type": "shell", "command": "./gradlew clean",              "group": "build", "problemMatcher": [] },
+    { "label": "Gradle Build",  "type": "shell", "command": "./gradlew build -x test",      "group": "build", "problemMatcher": [] },
+    { "label": "Gradle Test",   "type": "shell", "command": "./gradlew test",                "problemMatcher": [] },
+    { "label": "Run App",       "type": "shell", "command": "./gradlew run",                 "group": "build", "problemMatcher": [] },
+    { "label": "Gradle Spotless Apply", "type": "shell", "command": "./gradlew", "args": ["spotlessApply"], "windows": { "command": ".\gradlew.bat" }, "group": "build", "problemMatcher": [] },
+    { "label": "Gradle Checkstyle", "type": "shell", "command": "./gradlew", "args": ["checkstyleMain", "checkstyleTest"], "problemMatcher": [] }
+  ]
+}
